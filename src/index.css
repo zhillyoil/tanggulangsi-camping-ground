@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream-50: #fdfbf4;
+  --color-cream-100: #f7f1e1;
+  --color-cream-200: #eee3c9;
+
+  --color-forest-800: #1b4332;
+  --color-forest-900: #143324;
+  --color-forest-950: #0a2417;
+
+  --color-earth-300: #edc894;
+  --color-earth-400: #dda754;
+  --color-earth-500: #c98a34;
+  --color-earth-600: #a86a24;
+  --color-earth-700: #85511d;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ping-slow: pingSlow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-bounce-soft: bounceSoft 2.2s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pingSlow {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2); opacity: 0; }
+  }
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(7px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream-50);
+}
+
+::selection {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ead8;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #16a34a, #92400e);
+  border-radius: 999px;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+.text-shadow-sm {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Tanda visual untuk teks yang bisa diedit saat Mode Edit aktif */
+.editable-text {
+  border-radius: 6px;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+  outline: 2px dashed transparent;
+  outline-offset: 3px;
+  cursor: text;
+}
+.editable-text:hover {
+  outline-color: rgba(251, 191, 36, 0.85);
+}
+.editable-text:focus {
+  outline-color: #f59e0b;
+  background-color: rgba(251, 191, 36, 0.12);
+}
